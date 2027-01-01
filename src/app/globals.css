@@ -1,59 +1,132 @@
-@tailwind base;
-@tailwind components;
-@tailwind utilities;
+@import "tailwindcss";
 
-@layer base {
-	:root {
-		--background: 0 0% 100%;
-		--foreground: 224 71.4% 4.1%;
-		--card: 0 0% 100%;
-		--card-foreground: 224 71.4% 4.1%;
-		--popover: 0 0% 100%;
-		--popover-foreground: 224 71.4% 4.1%;
-		--primary: 220.9 39.3% 11%;
-		--primary-foreground: 210 20% 98%;
-		--secondary: 220 14.3% 95.9%;
-		--secondary-foreground: 220.9 39.3% 11%;
-		--muted: 220 14.3% 95.9%;
-		--muted-foreground: 220 8.9% 46.1%;
-		--accent: 220 14.3% 95.9%;
-		--accent-foreground: 220.9 39.3% 11%;
-		--destructive: 0 84.2% 60.2%;
-		--destructive-foreground: 210 20% 98%;
-		--border: 220 13% 91%;
-		--input: 220 13% 91%;
-		--ring: 224 71.4% 4.1%;
-		--radius: 0.5rem;
-	}
+@custom-variant dark (&:where(.dark, .dark *));
 
-	.dark {
-		--background: 224 71.4% 4.1%;
-		--foreground: 210 20% 98%;
-		--card: 224 71.4% 4.1%;
-		--card-foreground: 210 20% 98%;
-		--popover: 224 71.4% 4.1%;
-		--popover-foreground: 210 20% 98%;
-		--primary: 210 20% 98%;
-		--primary-foreground: 220.9 39.3% 11%;
-		--secondary: 215 27.9% 16.9%;
-		--secondary-foreground: 210 20% 98%;
-		--muted: 215 27.9% 16.9%;
-		--muted-foreground: 217.9 10.6% 64.9%;
-		--accent: 215 27.9% 16.9%;
-		--accent-foreground: 210 20% 98%;
-		--destructive: 0 62.8% 30.6%;
-		--destructive-foreground: 210 20% 98%;
-		--border: 215 27.9% 16.9%;
-		--input: 215 27.9% 16.9%;
-		--ring: 216 12.2% 83.9%;
-	}
+/*
+ * Design tokens. Names follow shadcn/ui so its components drop in unchanged.
+ * Look: a terminal workspace. Panes with hard 2px edges and one offset shadow,
+ * amber phosphor for action, cobalt for whole regions that ask for contact.
+ * Components must use these tokens, never raw colour values.
+ */
+:root {
+  --background: #eef1ea;
+  --foreground: #11140f;
+  --card: #fbfcf9;
+  --card-foreground: #11140f;
+  --primary: #ffb224;
+  --primary-foreground: #181000;
+  --secondary: #dfe5d8;
+  --secondary-foreground: #11140f;
+  --muted: #e3e8dd;
+  --muted-foreground: #465040;
+  --accent: #2540d9;
+  --accent-foreground: #ffffff;
+  --accent-muted: #dbe1ff;
+  --border: #11140f;
+  --rule: #c3cbb9;
+  --ring: #2540d9;
+  --shadow: #11140f;
+  /* The terminal pane stays dark in both themes. */
+  --term: #12160f;
+  --term-foreground: #e6eadf;
+  --term-muted: #9aa590;
+  --term-prompt: #ffb224;
+  --term-ok: #6fd08c;
 }
-@layer base {
-	* {
-		@apply border-border;
-	}
 
-	body {
-		@apply bg-background text-foreground;
-	}
+.dark {
+  --background: #0e110d;
+  --foreground: #ebefe5;
+  --card: #171b15;
+  --card-foreground: #ebefe5;
+  --primary: #ffb224;
+  --primary-foreground: #181000;
+  --secondary: #232a1f;
+  --secondary-foreground: #ebefe5;
+  --muted: #1e241b;
+  --muted-foreground: #a7b19d;
+  --accent: #2b45c9;
+  --accent-foreground: #ffffff;
+  --accent-muted: #cfd6ff;
+  --border: #7d8873;
+  --rule: #2f372a;
+  --ring: #ffb224;
+  --shadow: #000000;
+  --term: #080a07;
+}
+
+@theme inline {
+  --color-background: var(--background);
+  --color-foreground: var(--foreground);
+  --color-card: var(--card);
+  --color-card-foreground: var(--card-foreground);
+  --color-primary: var(--primary);
+  --color-primary-foreground: var(--primary-foreground);
+  --color-secondary: var(--secondary);
+  --color-secondary-foreground: var(--secondary-foreground);
+  --color-muted: var(--muted);
+  --color-muted-foreground: var(--muted-foreground);
+  --color-accent: var(--accent);
+  --color-accent-foreground: var(--accent-foreground);
+  --color-accent-muted: var(--accent-muted);
+  --color-border: var(--border);
+  --color-rule: var(--rule);
+  --color-ring: var(--ring);
+  --color-term: var(--term);
+  --color-term-foreground: var(--term-foreground);
+  --color-term-muted: var(--term-muted);
+  --color-term-prompt: var(--term-prompt);
+  --color-term-ok: var(--term-ok);
+  --font-sans: var(--font-bricolage), ui-sans-serif, system-ui, sans-serif;
+  --font-mono: var(--font-jetbrains), ui-monospace, SFMono-Regular, Menlo, monospace;
+  --shadow-hard: 4px 4px 0 0 var(--shadow);
+  --shadow-hard-sm: 2px 2px 0 0 var(--shadow);
+}
+
+@layer base {
+  * {
+    border-color: var(--border);
+  }
+  html {
+    scroll-behavior: smooth;
+    scroll-padding-top: 5rem;
+  }
+  body {
+    background: var(--background);
+    color: var(--foreground);
+    font-family: var(--font-sans);
+    line-height: 1.6;
+    overflow-wrap: break-word;
+  }
+  h1,
+  h2,
+  h3 {
+    text-wrap: balance;
+    letter-spacing: -0.02em;
+    line-height: 1.1;
+  }
+  p {
+    text-wrap: pretty;
+  }
+  ::selection {
+    background: var(--primary);
+    color: var(--primary-foreground);
+  }
+  :focus-visible {
+    outline: 3px solid var(--ring);
+    outline-offset: 3px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
 }
