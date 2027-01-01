@@ -1,46 +1,51 @@
 import "./globals.css";
 
-import Footer from "@/components/Footer";
-import Meta from "@/Meta";
-import type { Metadata } from "next";
-import MyNavbar from "@/components/Navbar";
-import { Poppins } from "next/font/google";
-import { cn } from "@/lib/utils";
+import type { Metadata, Viewport } from "next";
+import { Bricolage_Grotesque, JetBrains_Mono } from "next/font/google";
+import { ThemeProvider } from "next-themes";
 
-const poppins = Poppins({
-	weight: ["400", "500", "600", "700"],
-	subsets: ["latin"],
-});
+import { JsonLd } from "@/components/json-ld";
+import { Footer } from "@/components/layout/footer";
+import { Header } from "@/components/layout/header";
+import { site } from "@/content/site";
+import { personJsonLd } from "@/lib/seo";
+
+const bricolage = Bricolage_Grotesque({ subsets: ["latin"], variable: "--font-bricolage" });
+const jetbrains = JetBrains_Mono({ subsets: ["latin"], variable: "--font-jetbrains" });
+
 export const metadata: Metadata = {
-	title: `${process.env.PORTFOLIO_NAME || ""} Portfolio`,
-	description:
-		"Craft a personalized portfolio website to showcase your skills, experiences, and projects. Share your appreciation by bestowing it with ⭐️.",
+  metadataBase: new URL(site.url),
+  title: { default: site.title, template: `%s | ${site.name}` },
+  description: site.description,
+  authors: [{ name: site.name, url: site.url }],
+  creator: site.name,
+  verification: { google: site.googleVerification },
 };
 
-export default function RootLayout({
-	children,
-}: {
-	children: React.ReactNode;
-}) {
-	return (
-		<html lang="en" suppressHydrationWarning className="overflow-y-scroll dark">
-			<head>
-				<meta
-					name="viewport"
-					content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=0"
-				/>
-			</head>
+export const viewport: Viewport = {
+  themeColor: [
+    { media: "(prefers-color-scheme: light)", color: "#eef1ea" },
+    { media: "(prefers-color-scheme: dark)", color: "#0e110d" },
+  ],
+};
 
-				<body className={cn("bg-[#020617", poppins.className)}>
-					<main className="lg:container w-full sm:m-0 bg-popover-foreground dark:bg-[#020617]  min-w-full h-full bg-[#020617] ">
-						<Meta />
-						<MyNavbar />
-						<main className="p-3 w-full h-full bg-[#020617] mt-20 md:container">
-							{children}
-						</main>
-						<Footer />
-					</main>
-			</body>
-		</html>
-	);
+export default function RootLayout({ children }: { children: React.ReactNode }) {
+  return (
+    <html lang="en" suppressHydrationWarning className={`${bricolage.variable} ${jetbrains.variable}`}>
+      <body>
+        <ThemeProvider attribute="class" defaultTheme="dark" enableSystem disableTransitionOnChange>
+          <a
+            href="#main"
+            className="sr-only z-50 rounded-sm bg-primary px-4 py-2 font-semibold text-primary-foreground focus:not-sr-only focus:fixed focus:left-4 focus:top-4"
+          >
+            Skip to content
+          </a>
+          <Header />
+          <main id="main">{children}</main>
+          <Footer />
+          <JsonLd data={personJsonLd()} />
+        </ThemeProvider>
+      </body>
+    </html>
+  );
 }

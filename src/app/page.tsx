@@ -1,25 +1,30 @@
-import dynamic from "next/dynamic";
+import type { Metadata } from "next";
 
-const FeaturedRepos = dynamic(() => import("@/components/Featured"), {
-	ssr: true,
-});
-const Highlights = dynamic(() => import("@/components/Highlights"), {
-	ssr: true,
-});
-const Intro = dynamic(() => import("@/components/Intro"), { ssr: true });
-const Contact = dynamic(() => import("@/components/Contact"), { ssr: true });
+import { ContactBlock } from "@/components/contact/contact-block";
+import { Hero } from "@/components/home/hero";
+import { ProcessLog } from "@/components/home/process-log";
+import { WorkSection } from "@/components/home/work-section";
+import { Workspace } from "@/components/home/workspace";
+import { site } from "@/content/site";
+import { pageMetadata } from "@/lib/seo";
 
-type Props = {};
-
-const page = (props: Props) => {
-	return (
-		<main className="h-full">
-			<Intro />
-			<Highlights />
-			<FeaturedRepos />
-			<Contact />
-		</main>
-	);
+export const metadata: Metadata = {
+  ...pageMetadata({
+    title: "Freelance AI and full-stack developer",
+    description: site.description,
+    path: "/",
+  }),
+  title: { absolute: site.title },
 };
 
-export default page;
+export default function HomePage() {
+  return (
+    <>
+      <Hero />
+      <Workspace />
+      <WorkSection />
+      <ProcessLog />
+      <ContactBlock />
+    </>
+  );
+}
